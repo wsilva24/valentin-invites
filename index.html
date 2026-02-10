@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Crear invitación 💌</title>
+  <style>
+    :root{ --bg:#0b1026; --bg2:#2a0f2f; --card:#ffffff12; --text:#f7f7ff; --muted:#cfd2ff; --pink:#ff4fa3; }
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh; display:grid; place-items:center; color:var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background: radial-gradient(900px 600px at 20% 10%, #ff4fa322, transparent 55%),
+                  radial-gradient(900px 600px at 90% 25%, #7b61ff22, transparent 55%),
+                  linear-gradient(140deg, var(--bg), var(--bg2));
+      padding: 22px;
+    }
+    .card{
+      width:min(720px, 95vw);
+      background: linear-gradient(180deg, var(--card), #ffffff08);
+      border:1px solid rgba(255,255,255,.14);
+      border-radius: 22px;
+      padding: 22px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 60px rgba(0,0,0,.45);
+    }
+    h1{ margin:0 0 6px 0; font-size: 28px; letter-spacing:-.02em; }
+    p{ margin:0 0 16px 0; color:var(--muted); line-height:1.5 }
+    .grid{ display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+    @media (max-width:700px){ .grid{ grid-template-columns:1fr; } }
+    label{ display:block; font-weight:700; margin: 10px 0 6px; }
+    input{
+      width:100%; padding: 12px 12px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.18);
+      color: var(--text);
+      outline:none;
+    }
+    input::placeholder{ color: #ffffff77; }
+    .row{ display:flex; gap:12px; flex-wrap:wrap; margin-top: 14px; align-items:center; }
+    button{
+      padding: 12px 16px; border-radius: 14px; border:1px solid rgba(255,255,255,.22);
+      background: linear-gradient(180deg, #ff4fa330, #ff4fa318);
+      color: var(--text); font-weight: 900; cursor:pointer;
+    }
+    button:disabled{ opacity:.6; cursor:not-allowed; }
+    .out{
+      margin-top: 14px;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border:1px dashed rgba(255,255,255,.22);
+      background: rgba(255,255,255,.06);
+      display:none;
+    }
+    .out a{ color: #ffd0ea; font-weight: 800; word-break: break-all; }
+    .small{ font-size: 12px; color:#ffffffb2; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Generar invitación 💌</h1>
+    <p>Completa estos datos y te genero un link para compartir. La otra persona verá la página romántica con la cita.</p>
+
+    <form id="f">
+      <label>Nombre de la persona</label>
+      <input name="person_name" placeholder="Ej: Andrea" required maxlength="80" />
+
+      <div class="grid">
+        <div>
+          <label>Fecha</label>
+          <input name="date_text" placeholder="Ej: 14/02/2026" required maxlength="40" />
+        </div>
+        <div>
+          <label>Hora</label>
+          <input name="time_text" placeholder="Ej: 7:30 pm" required maxlength="40" />
+        </div>
+      </div>
+
+      <label>Lugar</label>
+      <input name="place_text" placeholder="Ej: Café X, Miraflores" required maxlength="120" />
+
+      <div class="row">
+        <button id="btn" type="submit">Crear link ✨</button>
+        <span id="status" style="color:#ffffffb2;font-weight:700"></span>
+      </div>
+    </form>
+
+    <div class="out" id="out">
+      <div style="font-weight:900;margin-bottom:6px;">✅ Link listo:</div>
+      <a id="link" href="#" target="_blank" rel="noopener">—</a>
+      <div class="row" style="margin-top:10px">
+        <button id="copy" type="button">Copiar link</button>
+      </div>
+    </div>
+
+    <div class="small">
+      Tip: el link funciona desde internet cuando lo despliegas en Netlify.
+    </div>
+  </div>
+
+  <script>
+    const f = document.getElementById('f');
+    const btn = document.getElementById('btn');
+    const statusEl = document.getElementById('status');
+    const out = document.getElementById('out');
+    const linkEl = document.getElementById('link');
+    const copyBtn = document.getElementById('copy');
+
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      out.style.display = 'none';
+      statusEl.textContent = '';
+      btn.disabled = true;
+      btn.textContent = 'Creando...';
+
+      const form = new FormData(f);
+      const payload = Object.fromEntries(form.entries());
+
+      try{
+        const res = await fetch('/.netlify/functions/createInvite', {
+          method:'POST',
+          headers:{ 'Content-Type':'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if(!res.ok) throw new Error('No se pudo crear la invitación');
+        const data = await res.json();
+
+        linkEl.href = data.shareUrl;
+        linkEl.textContent = data.shareUrl;
+        out.style.display = 'block';
+        statusEl.textContent = 'Listo 💖';
+      }catch(err){
+        statusEl.textContent = 'Error: ' + err.message;
+      }finally{
+        btn.disabled = false;
+        btn.textContent = 'Crear link ✨';
+      }
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      try{
+        await navigator.clipboard.writeText(linkEl.href);
+        copyBtn.textContent = '¡Copiado! ✅';
+        setTimeout(()=> copyBtn.textContent='Copiar link', 1200);
+      }catch{
+        alert('No se pudo copiar automáticamente. Copia el link manualmente.');
+      }
+    });
+  </script>
+</body>
+</html>
