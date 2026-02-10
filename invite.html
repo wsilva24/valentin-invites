@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>¿Una cita conmigo? 💘</title>
+  <style>
+    :root{
+      --bg1:#0b1026; --bg2:#2a0f2f; --card:#ffffff12; --card2:#ffffff1a;
+      --text:#f7f7ff; --muted:#cfd2ff; --pink:#ff4fa3; --rose:#ff7abf; --gold:#ffd36a; --btn:#ffffff18;
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh; display:grid; place-items:center; color:var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      overflow:hidden;
+      background:
+        radial-gradient(1200px 800px at 10% 10%, #6b2cff33, transparent 55%),
+        radial-gradient(1200px 800px at 90% 20%, #ff2f8b22, transparent 55%),
+        radial-gradient(900px 600px at 50% 110%, #ffd36a1a, transparent 65%),
+        linear-gradient(140deg, var(--bg1), var(--bg2));
+      padding: 18px;
+    }
+    .glow{ position:absolute; inset:-30vmax; background:
+        radial-gradient(circle at 20% 30%, #ff4fa31c 0 35%, transparent 55%),
+        radial-gradient(circle at 70% 40%, #7b61ff1c 0 30%, transparent 55%),
+        radial-gradient(circle at 40% 70%, #ffd36a18 0 28%, transparent 60%);
+      filter: blur(20px);
+      animation: drift 14s ease-in-out infinite alternate;
+      pointer-events:none;
+    }
+    @keyframes drift{ from{transform:translate(-2%,-1%) scale(1.02)} to{transform:translate(2%,1%) scale(1.06)} }
+
+    .wrap{ position:relative; width:min(920px, 94vw); z-index:2; }
+    .card{
+      background: linear-gradient(180deg, var(--card), var(--card2));
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      overflow:hidden;
+    }
+    .top{ display:grid; grid-template-columns: 1.1fr .9fr; gap:18px; padding: 26px; align-items:center; }
+    @media (max-width: 820px){ .top{ grid-template-columns:1fr; } }
+
+    h1{ margin:0 0 8px 0; font-size: clamp(28px, 3.8vw, 44px); letter-spacing:-.02em; line-height:1.05; }
+    p{ margin:0; color:var(--muted); line-height:1.55; }
+    .badge{
+      display:inline-flex; align-items:center; gap:10px; padding:10px 14px; border-radius:999px;
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
+      width: fit-content; margin: 0 0 14px 0; color:#ffe8f4; font-weight: 800;
+    }
+    .badge span{ width:10px; height:10px; border-radius:50%; background: radial-gradient(circle at 30% 30%, #fff, var(--pink)); box-shadow:0 0 18px #ff4fa380; }
+
+    .art{ position:relative; border-radius:22px; padding:18px; background: rgba(0,0,0,.16);
+      border: 1px solid rgba(255,255,255,.10); min-height: 240px; overflow:hidden;
+    }
+    .sparkle{ position:absolute; inset:0; background:
+      radial-gradient(circle at 20% 30%, #ffffff26, transparent 35%),
+      radial-gradient(circle at 70% 40%, #ffffff20, transparent 34%),
+      radial-gradient(circle at 40% 70%, #ffffff18, transparent 34%);
+      animation: shimmer 3.2s ease-in-out infinite alternate; pointer-events:none; mix-blend-mode: screen;
+    }
+    @keyframes shimmer{ from{opacity:.35; transform:translateY(0)} to{opacity:.55; transform:translateY(-6px)} }
+
+    /* simple flowers */
+    .flower{ position:absolute; width:120px; height:120px; left:12%; top:16%;
+      transform: rotate(-10deg); animation: sway 4.8s ease-in-out infinite alternate;
+      filter: drop-shadow(0 18px 18px rgba(0,0,0,.28));
+    }
+    .flower.f2{ width:90px; height:90px; left:58%; top:28%; transform: rotate(12deg); animation-duration:5.4s; }
+    .flower.f3{ width:70px; height:70px; left:36%; top:62%; transform: rotate(-4deg); animation-duration:4.2s; opacity:.9; }
+    @keyframes sway{ from{transform:rotate(-10deg) translateY(0)} to{transform:rotate(10deg) translateY(-6px)} }
+    .petal{ position:absolute; inset:0; margin:auto; width:42%; height:42%;
+      background: radial-gradient(circle at 30% 30%, #fff 0 18%, var(--rose) 40%, #ff2f8b 78%);
+      border-radius:16px 16px 28px 28px; transform-origin:50% 90%;
+    }
+    .petal:nth-child(1){ transform: rotate(0deg) translateY(-34%); }
+    .petal:nth-child(2){ transform: rotate(60deg) translateY(-34%); }
+    .petal:nth-child(3){ transform: rotate(120deg) translateY(-34%); }
+    .petal:nth-child(4){ transform: rotate(180deg) translateY(-34%); }
+    .petal:nth-child(5){ transform: rotate(240deg) translateY(-34%); }
+    .petal:nth-child(6){ transform: rotate(300deg) translateY(-34%); }
+    .center{ position:absolute; inset:0; margin:auto; width:26%; height:26%; border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, #fff9, transparent 45%),
+                  radial-gradient(circle at 55% 55%, var(--gold), #ffb84a 70%, #a85a00 100%);
+      box-shadow:0 0 35px #ffd36a55;
+    }
+    .stem{ position:absolute; left:50%; top:60%; width:10px; height:160px; transform: translateX(-50%);
+      border-radius:999px; background: linear-gradient(180deg, #63ffb7, #1c8a61);
+    }
+
+    .bottom{ padding: 0 26px 26px 26px; }
+    .question{ display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; margin: 0 0 12px 0; }
+    .big{ font-size: clamp(18px, 2.3vw, 22px); font-weight: 900; letter-spacing:-.01em; margin: 8px 0 0 0; }
+    .controls{ position:relative; height:92px; margin-top:10px; border-radius:18px;
+      background: rgba(255,255,255,.06); border: 1px dashed rgba(255,255,255,.16); overflow:hidden;
+    }
+    .btn{ position:absolute; top:22px; padding: 14px 18px; border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.20); background: var(--btn);
+      color: var(--text); font-weight: 900; cursor:pointer; user-select:none;
+      box-shadow: 0 14px 24px rgba(0,0,0,.22); transition: transform .12s ease;
+      backdrop-filter: blur(8px);
+    }
+    .btn:hover{ transform: translateY(-2px) }
+    .btn.yes{ left:22px; background: linear-gradient(180deg, #ff4fa330, #ff4fa318); border-color:#ff4fa35c; }
+    .btn.no{ left:180px; background: linear-gradient(180deg, #ffffff1e, #ffffff10); }
+    .hint{ margin-top:10px; color:#ffffffb3; font-size:13px; }
+
+    .loading{
+      margin: 10px 0 0; color:#ffffffc9; font-weight:800;
+      padding: 10px 12px; border-radius: 14px; border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.14);
+    }
+  </style>
+</head>
+<body>
+  <div class="glow"></div>
+
+  <div class="wrap">
+    <div class="card">
+      <div class="top">
+        <div>
+          <div class="badge"><span></span> San Valentín Mode: ON 💞</div>
+          <h1 id="title">Tengo una pregunta…</h1>
+          <p id="subtitle">Hoy el universo me pidió que fuera valiente. Así que aquí va, con flores y un poquito de magia ✨</p>
+
+          <div class="loading" id="loading">Cargando invitación…</div>
+        </div>
+
+        <div class="art" aria-hidden="true">
+          <div class="sparkle"></div>
+          <div class="flower f1">
+            <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+            <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+            <div class="center"></div><div class="stem"></div>
+          </div>
+          <div class="flower f2">
+            <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+            <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+            <div class="center"></div><div class="stem"></div>
+          </div>
+          <div class="flower f3">
+            <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+            <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+            <div class="center"></div><div class="stem"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom">
+        <div class="question">
+          <div class="big" id="questionText">¿Aceptas una cita conmigo? 💘</div>
+          <div style="color:#ffffffb3;font-weight:800" id="planText">—</div>
+        </div>
+
+        <div class="controls" id="arena">
+          <button class="btn yes" id="yesBtn">Sí 💖</button>
+          <button class="btn no" id="noBtn">No 🙈</button>
+        </div>
+
+        <div class="hint" id="hint">Pista: el “No” se pone nervioso cuando te acercas 😅</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const yesBtn = $("yesBtn");
+    const noBtn  = $("noBtn");
+    const arena  = $("arena");
+
+    function getId(){
+      const params = new URLSearchParams(location.search);
+      return params.get("id");
+    }
+
+    async function loadInvite(){
+      const id = getId();
+      if(!id){
+        $("loading").textContent = "Falta el id en el link 😅";
+        $("planText").textContent = "";
+        return;
+      }
+
+      try{
+        const res = await fetch(`/.netlify/functions/getInvite?id=${encodeURIComponent(id)}`);
+        if(!res.ok) throw new Error("No se encontró la invitación");
+        const data = await res.json();
+
+        $("loading").style.display = "none";
+        $("questionText").textContent = `¿${data.person_name}, aceptas una cita conmigo? 💘`;
+        $("planText").textContent = `💐 ${data.date_text} · ⏰ ${data.time_text} · 📍 ${data.place_text}`;
+      }catch(err){
+        $("loading").textContent = "No se pudo cargar la invitación 😔";
+        $("planText").textContent = "";
+      }
+    }
+
+    // botón No se escapa (solo diversión)
+    function moveNoButton(){
+      const a = arena.getBoundingClientRect();
+      const b = noBtn.getBoundingClientRect();
+      const padding = 10;
+      const maxX = a.width - b.width - padding;
+      const maxY = a.height - b.height - padding;
+      const x = Math.random() * maxX + padding;
+      const y = Math.random() * maxY + padding;
+      noBtn.style.left = Math.max(padding, Math.min(maxX, x)) + "px";
+      noBtn.style.top  = Math.max(padding, Math.min(maxY, y)) + "px";
+    }
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("pointerdown", (e)=>{ e.preventDefault(); moveNoButton(); });
+    noBtn.addEventListener("click", (e)=>{ e.preventDefault(); moveNoButton(); });
+
+    // “Sí” solo muestra mensaje local (sin repregunta en ese navegador)
+    yesBtn.addEventListener("click", ()=>{
+      localStorage.setItem("sv_yes_" + (getId()||"x"), "yes");
+      yesBtn.textContent = "¡Sí! 💞";
+      noBtn.style.display = "none";
+      $("hint").textContent = "💖 Confirmado. Ya no hay repreguntas aquí.";
+      alert("¡Yei! 💘 Ahora toca coordinar los detalles.");
+    });
+
+    // si ya dijo sí en este navegador
+    if(localStorage.getItem("sv_yes_" + (getId()||"x")) === "yes"){
+      yesBtn.textContent = "¡Sí! 💞";
+      noBtn.style.display = "none";
+      $("hint").textContent = "💖 Confirmado. Ya no hay repreguntas aquí.";
+    }
+
+    loadInvite();
+  </script>
+</body>
+</html>
